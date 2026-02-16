@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Timestamp Stamper</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Image Timestamp Stamper</h1>
+            <p>Upload images and add location, date/time, and coordinates with 4 text layers</p>
+        </header>
+
+        <div class="main-content">
+            <div class="settings-panel">
+                <h2>Settings</h2>
+                <form id="settingsForm">
+                    <div class="form-group">
+                        <label for="location1">Location Name (Layer 1):</label>
+                        <input type="text" id="location1" name="location1" 
+                               placeholder="Enter location name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location2">Location Name (Layer 2):</label>
+                        <input type="text" id="location2" name="location2" 
+                               placeholder="Enter second location name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="base_datetime">Date & Time (Layer 3) - Starting Time:</label>
+                        <div class="input-with-action">
+                            <input type="text" id="base_datetime" name="base_datetime" 
+                                   placeholder="December 1, 2025 09:40:00 AM">
+                            <button type="button" id="incrementTimeBtn" class="btn-inline" title="Add one minute">+1 min</button>
+                        </div>
+                        <small>Use + to add one minute; the time stays fixed unless you change it.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="timestamp_format">Date & Time Format:</label>
+                        <input type="text" id="timestamp_format" name="timestamp_format" 
+                               value="%B %d, %Y %I:%M:%S %p" 
+                               placeholder="%B %d, %Y %I:%M:%S %p">
+                        <small>Example format: December 1, 2025 09:40:00 AM</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="coordinates">Coordinates (Layer 4):</label>
+                        <input type="text" id="coordinates" name="coordinates" 
+                               placeholder="e.g., 7.733324 125.390040">
+                        <small>Paste both latitude and longitude in one field</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="font_size">Font Size:</label>
+                        <input type="number" id="font_size" name="font_size" 
+                               value="24" min="10" max="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="font_color">Font Color:</label>
+                        <input type="color" id="font_color" name="font_color" 
+                               value="#FFFFFF">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="margin">Margin from Edges (px):</label>
+                        <input type="number" id="margin" name="margin" 
+                               value="10" min="0" max="100">
+                    </div>
+                </form>
+            </div>
+
+            <div class="upload-panel">
+                <h2>Upload Images</h2>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="imageInput" multiple accept="image/*" style="display: none;">
+                    <label for="imageInput" class="upload-label">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p>Click to select images or drag and drop</p>
+                        <span class="file-hint">Supports multiple images</span>
+                    </label>
+                </div>
+
+                <div id="fileList" class="file-list"></div>
+
+                <div class="progress-container" id="progressContainer" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">Processing...</p>
+                </div>
+
+                <button id="processBtn" class="btn btn-primary" disabled>Process Images</button>
+            </div>
+        </div>
+
+        <div class="preview-section" id="previewSection" style="display: none;">
+            <h2>Preview & Download</h2>
+            <div id="previewGrid" class="preview-grid"></div>
+            <div style="display: flex; gap: 10px;">
+                <button id="downloadAllBtn" class="btn btn-secondary" style="flex: 1;">Download All Images</button>
+                <button id="clearPreviewBtn" class="btn" style="flex: 1; background: #6c757d; color: white;">Clear Preview</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
